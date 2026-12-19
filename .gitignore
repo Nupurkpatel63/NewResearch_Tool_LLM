@@ -221,3 +221,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Environment variables and API keys
+.env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+
+# VS Code temporary files
+.vscode/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs
+*.log
+
+# Saved user queries
+saved_queries.json
