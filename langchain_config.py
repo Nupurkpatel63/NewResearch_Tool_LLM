@@ -17,11 +17,11 @@ load_dotenv()
 # Read API keys from Streamlit Secrets or local environment
 GROQ_API_KEY = st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY"))
 NEWS_API_KEY = st.secrets.get("NEWS_API_KEY", os.getenv("NEWS_API_KEY"))
-GROQ_MODEL = st.secrets.get("GROQ_MODEL", os.getenv("GROQ_MODEL"))GROQ_MODEL = (
+GROQ_MODEL = st.secrets.get("GROQ_MODEL", os.getenv("GROQ_MODEL"))
+GROQ_MODEL = (
     st.secrets.get("GROQ_MODEL")
     or os.getenv("GROQ_MODEL")
-    or "openai/gpt-oss-120b"
-).strip()
+    or "openai/gpt-oss-120b").strip()
 
 # Available Groq models
 AVAILABLE_MODELS = {
