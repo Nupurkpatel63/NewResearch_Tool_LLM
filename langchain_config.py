@@ -7,17 +7,56 @@ from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from newsapi import NewsApiClient
 import re
+import streamlit as st
+
+# Load environment variables
 
 # Load environment variables
 load_dotenv()
 
-# Initialize Groq LLM
+# Read API keys from Streamlit Secrets or local environment
+GROQ_API_KEY = st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY"))
+NEWS_API_KEY = st.secrets.get("NEWS_API_KEY", os.getenv("NEWS_API_KEY"))
+GROQ_MODEL = st.secrets.get("GROQ_MODEL", os.getenv("GROQ_MODEL"))GROQ_MODEL = (
+    st.secrets.get("GROQ_MODEL")
+    or os.getenv("GROQ_MODEL")
+    or "openai/gpt-oss-120b"
+).strip()
+
 # Available Groq models
 AVAILABLE_MODELS = {
     "GPT OSS 120B (Advanced)": "openai/gpt-oss-120b",
     "GPT OSS 20B (Faster)": "openai/gpt-oss-20b",
     "Qwen 3.8 27B": "qwen/qwen3.8-27b"
 }
+
+# Initialize Groq LLM
+def get_groq_model(model_name=None):
+    selected_model = (
+        model_name or GROQ_MODEL
+    ).strip()
+
+    if selected_model not in AVAILABLE_MODELS.values():
+        raise ValueError(
+            f"Invalid Groq model selected: {selected_model}"
+        )
+
+    if not GROQ_API_KEY:
+        raise ValueError("GROQ_API_KEY is missing.")
+
+    return ChatGroq(
+        api_key=GROQ_API_KEY,
+        model=selected_model,
+        temperature=0.2
+    )
+groq = get_groq_model()
+
+# Initialize NewsAPI
+if not NEWS_API_KEY:
+    raise ValueError("NEWS_API_KEY is missing.")
+
+newsapi = NewsApiClient(api_key=NEWS_API_KEY)
+
 
 # Initialize Groq LLM
 def get_groq_model(model_name=None):
